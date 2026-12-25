@@ -49,7 +49,7 @@ function TopStories() {
     }
   ];
   return (
-    <div className="py-12 bg-white">
+    <div className="travel-block py-12 bg-white">
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-2xl font-bold">Top Travel Stories in Blitar</h2>
@@ -63,7 +63,7 @@ function TopStories() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {stories.map(story => (
-            <div key={story.id} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
+            <div key={story.id} className="journal-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
               <div className="h-48 overflow-hidden">
                 <img 
                   src={story.image} 

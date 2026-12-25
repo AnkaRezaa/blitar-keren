@@ -16,6 +16,7 @@ function DestinationHero() {
     };
     localStorage.setItem('destinationSearchParams', JSON.stringify(searchParams));
     
+    document.getElementById('catalogue')?.scrollIntoView();
     // If already on destination page, use state to trigger re-render
     if (location.pathname === '/destination') {
       // Navigate with replace to avoid adding to history
@@ -26,7 +27,7 @@ function DestinationHero() {
     }
   };
   return (
-    <div className="relative h-[50vh] w-full">
+    <div className="landscape finder relative h-[50vh] w-full">
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -45,17 +46,17 @@ function DestinationHero() {
         </h1>
         
         {/* Search box */}
-        <div className="w-full max-w-3xl mt-8 bg-white rounded-lg shadow-lg p-4">
+        <div className="finder-box w-full max-w-3xl mt-8 bg-white rounded-lg shadow-lg p-4">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-grow">
-              <label className="block text-gray-800 text-sm font-medium mb-1">Where do you want to go?</label>
+              <label htmlFor="place-query" className="block text-gray-800 text-sm font-medium mb-1">Where do you want to go?</label>
               <input 
-                type="text" 
+                id="place-query" type="text" 
                 placeholder="Search destination" 
                 className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500 text-gray-800"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               />
             </div>
             <div className="flex items-end">

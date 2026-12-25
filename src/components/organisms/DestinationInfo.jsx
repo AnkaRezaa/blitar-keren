@@ -54,7 +54,7 @@ function DestinationInfo() {
   }, []);
 
   return (
-    <div className="w-full bg-white py-16">
+    <div className="place-info w-full bg-white py-16">
       <div className="container mx-auto px-4 md:px-8 lg:px-12 max-w-6xl">
         {/* Title of the destination */}
         <div className="text-center mb-8">

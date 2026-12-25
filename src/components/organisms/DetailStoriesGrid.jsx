@@ -71,7 +71,7 @@ function DetailStoriesGrid() {
       <div className="w-full px-4 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {stories.map(story => (
-            <div key={story.id} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
+            <div key={story.id} className="journal-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
               <div className="flex flex-col h-full">
                 <div className="p-6 flex flex-col justify-between">
                   <div>

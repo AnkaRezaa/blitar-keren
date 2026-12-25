@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -27,15 +27,15 @@ export default function Hero() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.to('.journey-stamp svg', {
+        rotation: 150, ease: 'none',
+        scrollTrigger: {trigger: root.current, start: 'top top', end: 'bottom top', scrub: .45},
+      });
       gsap.to('.journey-view', {
         yPercent: 14, scale: 1.15, ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: .45 },
       });
       gsap.from('.journey-controls button', { y: 20, opacity: 0, stagger: .07, duration: .55 });
-      root.current.parentElement.querySelectorAll('section:not(#beranda) h2').forEach(title => {
-        gsap.from(title, { y: 28, opacity: 0, duration: .65,
-          scrollTrigger: { trigger: title, start: 'top 95%', once: true } });
-      });
     }, root);
     return () => media.revert();
   }, []);
@@ -71,10 +71,17 @@ export default function Hero() {
         </div>
         <Link to="/destination">Explore destinations &nbsp; ↗</Link>
       </div>
+      <a className="journey-stamp" href="#atlas" aria-label="Explore Blitar on the map">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <defs><path id="stamp-ring" d="M70,70m-51,0a51,51 0 1,1 102,0a51,51 0 1,1 -102,0"/></defs>
+          <text><textPath href="#stamp-ring" textLength="317">EXPLORE BLITAR • EAST JAVA • </textPath></text>
+        </svg>
+        <span aria-hidden="true">↓</span>
+      </a>
       <div className="journey-controls" role="group" aria-label="Choose a view of Blitar">
         {scenes.map(({ label }, i) => (
           <button key={label} aria-pressed={index === i} onClick={() => select(i)}>
-            <small>0{i + 1}</small>{label}
+            <img src={scenes[i].photo} alt="" /><small>0{i + 1}</small>{label}
           </button>
         ))}
         {index === 0 && <button className="journey-pause" onClick={() =>

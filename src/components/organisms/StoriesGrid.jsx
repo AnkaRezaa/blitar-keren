@@ -80,13 +80,13 @@ function StoriesGrid() {
   ];
 
   return (
-    <div className="py-12 bg-gray-50">
+    <div className="travel-block py-12 bg-gray-50">
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         <h2 className="text-2xl font-bold mb-8">All Travel Stories</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {stories.map(story => (
-            <div key={story.id} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
+            <div key={story.id} className="journal-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
               <div className="h-48 overflow-hidden">
                 <img 
                   src={story.image} 

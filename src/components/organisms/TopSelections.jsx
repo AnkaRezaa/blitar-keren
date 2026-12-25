@@ -43,7 +43,7 @@ function TopSelections() {
   const [currentPage, setCurrentPage] = useState(0);
   
   return (
-    <section className="py-12 bg-white w-full">
+    <section className="travel-block TopSelections py-12 bg-white w-full">
       <div className="w-full px-4 md:px-8 lg:px-12">
         <div className="flex justify-between items-center mb-6">
           <div className="text-left">
@@ -59,7 +59,7 @@ function TopSelections() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {articles.map(article => (
-            <div key={article.id} className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <div key={article.id} className="journal-card bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="h-48 overflow-hidden">
                 <img 
                   src={article.image} 

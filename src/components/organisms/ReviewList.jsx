@@ -135,7 +135,7 @@ function ReviewList() {
   };
 
   return (
-    <div className="w-full bg-gray-50 pb-20">
+    <div className="review-list w-full bg-gray-50 pb-20">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl">
         {/* Search Input */}
         <div className="relative w-full max-w-md mx-auto mb-8">
@@ -169,7 +169,7 @@ function ReviewList() {
         {/* Review List */}
         <div className="space-y-8">
           {reviews.map(review => (
-            <div key={review.id} className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+            <div key={review.id} className="review-entry bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
               <div className="flex flex-col md:flex-row">
                 <div className="md:w-1/3 h-48 md:h-auto relative">
                   <img 

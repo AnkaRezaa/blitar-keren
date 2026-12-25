@@ -1,3 +1,4 @@
+import brand from '../../assets/images/Branding Blitar 2.png';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Button from '../atoms/Button';
@@ -82,16 +83,16 @@ function Navbar() {
   const isTicketOrderPage = location.pathname === '/ticket-order';
 
   return (
-    <nav className={`${isScrolled || isReviewPage || isTicketOrderPage ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-transparent'} ${isScrolled || isReviewPage || isTicketOrderPage ? 'text-gray-800' : 'text-white'} fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500`}>
+    <nav className={`travel-nav ${isScrolled || isReviewPage || isTicketOrderPage ? 'bg-white/95 shadow-md' : 'bg-transparent'} ${isScrolled || isReviewPage || isTicketOrderPage ? 'text-gray-800' : 'text-white'} fixed top-0 left-0 right-0 w-full z-50 transition-all duration-500`}>
       <div className="w-full px-3 md:px-8 lg:px-12 py-2 max-w-screen-2xl mx-auto">
         <div className="flex justify-between items-center">
-          <div className="flex items-center z-20 flex-shrink-0">
+          <Link to="/" className="flex items-center z-20 flex-shrink-0">
             <img 
-              src="https://dinaspupr.blitarkota.go.id/uploads/dokumen/Branding%20Blitar%202.png" 
+              src={brand} 
               alt="Blitar Tourism Logo" 
               className="h-[50px] md:h-[60px] lg:h-[70px] w-auto transition-all duration-300 hover:scale-105" 
             />
-          </div>
+          </Link>
           
       
           <div className="hidden lg:flex space-x-8">
@@ -184,14 +185,14 @@ function Navbar() {
         
         {/* Sidebar untuk mobile */}
         <div 
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`fixed top-0 right-0 h-[100dvh] w-64 bg-white shadow-lg z-50 transform transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
           <div className="flex flex-col h-full pt-20 pb-6 px-6">
             <div className="flex-grow">
               {/* Logo di sidebar */}
               <div className="flex justify-center mb-8">
                 <img 
-                  src="https://dinaspupr.blitarkota.go.id/uploads/dokumen/Branding%20Blitar%202.png" 
+                  src={brand} 
                   alt="Blitar Tourism Logo" 
                   className="h-12 w-auto" 
                 />

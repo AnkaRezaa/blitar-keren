@@ -1,4 +1,5 @@
 import './App.css'
+import TravelLayout from './TravelLayout'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import DestinationPage from './pages/DestinationPage'
@@ -16,6 +17,7 @@ function App() {
   return (
     <Router>
       <div className="min-h-screen w-full overflow-hidden bg-white" style={{width: '100%', maxWidth: '100%', margin: 0, padding: 0}}>
+        <TravelLayout>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/destination" element={<DestinationPage />} />
@@ -26,6 +28,7 @@ function App() {
           <Route path="/ticket-order" element={<TicketOrderPage />} />
           <Route path="/login" element={<LoginPage />} />
         </Routes>
+        </TravelLayout>
       </div>
     </Router>
   )

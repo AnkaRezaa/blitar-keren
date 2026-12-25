@@ -149,7 +149,7 @@ function TicketOrderForm() {
   };
   
   return (
-    <div className="w-full bg-white py-16">
+    <div className="ticket-shell w-full bg-white py-16">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
         <div className="p-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">Pemesanan Tiket</h2>

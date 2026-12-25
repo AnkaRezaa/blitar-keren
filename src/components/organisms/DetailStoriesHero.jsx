@@ -23,7 +23,7 @@ function DetailStoriesHero() {
   }, []);
 
   return (
-    <div className="relative min-h-[80vh] w-full">
+    <div className="landscape place-cover relative min-h-[80vh] w-full">
       {/* Background image with parallax effect */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
@@ -42,11 +42,7 @@ function DetailStoriesHero() {
           
           {/* Title with outline style as in reference image */}
           <div className="text-center mb-10 flex flex-col items-center mt-32">
-            <h1 className="text-8xl md:text-9xl font-bold tracking-wider uppercase mb-8" style={{ 
-              color: 'transparent', 
-              WebkitTextStroke: '2px white',
-              textShadow: '0 0 10px rgba(255,255,255,0.3)'
-            }}>
+            <h1>
               {destination.title}
             </h1>
             <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">

@@ -59,14 +59,14 @@ function Sponsors() {
   ];
 
   return (
-    <section className="py-8 bg-white border-t border-gray-100">
+    <section className="travel-block festivals py-8 bg-white border-t border-gray-100">
       <div className="w-full px-4 md:px-8 lg:px-12">
         {/* Sponsor logos */}
         <div className="text-center mb-6">
           <h3 className="text-gray-600 text-sm md:text-base uppercase font-medium tracking-wider">ALSO FEATURED IN</h3>
         </div>
         
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-12">
+        <div className="sponsor-row flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-12">
           {sponsors.map((sponsor) => (
             <div key={sponsor.id} className="w-24 h-24 md:w-32 md:h-28 flex items-center justify-center p-2">
               <img 
@@ -88,12 +88,13 @@ function Sponsors() {
           {/* Destination cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             {destinations.map((destination) => (
-              <div key={destination.id} className="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
+              <div key={destination.id} className="festival rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                 <img 
                   src={destination.image} 
                   alt={destination.name} 
                   className="w-full h-48 object-cover"
                 />
+                <h3>{destination.name}</h3>
               </div>
             ))}
           </div>

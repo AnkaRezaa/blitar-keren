@@ -67,7 +67,7 @@ function LoginPage() {
       </div>
       
       <div className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-300 hover:scale-[1.02]">
+        <div className="login-panel w-full max-w-lg bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-300 hover:scale-[1.02]">
           {isLoggedIn ? (
             <div className="p-8">
               <div className="text-center">

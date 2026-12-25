@@ -1,19 +1,12 @@
-function BeachCard({ image, title, onClick }) {
-  return (
-    <div 
-      className="relative rounded-lg overflow-hidden cursor-pointer h-40 group"
-      onClick={onClick}
-    >
-      <img 
-        src={image} 
-        alt={title} 
-        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-3">
-        <h3 className="text-white text-sm font-medium">{title}</h3>
-      </div>
-    </div>
-  );
-}
+import { Link } from 'react-router-dom';
+import { destinations } from '../../destinations';
 
-export default BeachCard;
+export default function BeachCard({ title, image }) {
+  const place = destinations.find(item => item.title === title);
+  const content = <><img src={image} alt="" loading="lazy" /><span>{title} ↗</span></>;
+  if (place) return <Link className="shore" to="/detail-stories"
+    onClick={() => localStorage.setItem('selectedDestination', JSON.stringify(place))}>{content}</Link>;
+  const query = (title === 'Peh Beach' ? 'Peh Pulo Beach' : title) + ', Blitar';
+  return <a className="shore" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)}
+    target="_blank" rel="noreferrer">{content}<small>Google Maps ↗</small></a>;
+}

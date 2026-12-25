@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useGallery } from '../../useGallery';
 import BeachCard from '../molecules/BeachCard';
 
 import pantaiTambakrejo from '../../assets/images/pantai_Tambakrejo.jpg';
@@ -42,93 +42,10 @@ function TopBeaches() {
     }
   ];
   
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [slideDirection, setSlideDirection] = useState('right');
-  const containerRef = useRef(null);
-  const itemsPerPage = 3;
-  
-  // Effect for scroll animation with smooth door-like sliding and fade effect
-  useEffect(() => {
-    if (containerRef.current) {
-      if (isAnimating) {
-        // Prepare for animation
-        containerRef.current.style.transition = 'none';
-        containerRef.current.style.transform = 'translateX(0)';
-        containerRef.current.style.opacity = '1';
-        
-        // Force reflow
-        containerRef.current.offsetHeight;
-        
-        // First phase: fade out and start sliding
-        containerRef.current.style.transition = 'opacity 0.3s ease-out, transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
-        containerRef.current.style.opacity = '0.3';
-        containerRef.current.style.transform = slideDirection === 'right' ? 'translateX(-30%)' : 'translateX(30%)';
-        
-        // Second phase: complete slide and fade in new content
-        const timer1 = setTimeout(() => {
-          // Change content while it's faded out
-          setCurrentIndex((prevIndex) => {
-            if (slideDirection === 'right') {
-              const nextIndex = prevIndex + itemsPerPage;
-              return nextIndex >= beaches.length ? 0 : nextIndex;
-            } else {
-              const nextIndex = prevIndex - itemsPerPage;
-              return nextIndex < 0 ? Math.max(0, beaches.length - itemsPerPage) : nextIndex;
-            }
-          });
-          
-          // Prepare for entrance animation
-          containerRef.current.style.transition = 'none';
-          containerRef.current.style.transform = slideDirection === 'right' ? 'translateX(30%)' : 'translateX(-30%)';
-          
-          // Force reflow
-          containerRef.current.offsetHeight;
-          
-          // Animate entrance
-          containerRef.current.style.transition = 'opacity 0.3s ease-in, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-          containerRef.current.style.opacity = '1';
-          containerRef.current.style.transform = 'translateX(0)';
-          
-          // Animation complete
-          const timer2 = setTimeout(() => {
-            setIsAnimating(false);
-          }, 600);
-          
-          return () => clearTimeout(timer2);
-        }, 300);
-        
-        return () => clearTimeout(timer1);
-      } else {
-        containerRef.current.style.opacity = '1';
-        containerRef.current.style.transform = 'translateX(0)';
-      }
-    }
-  }, [isAnimating, slideDirection, beaches.length, itemsPerPage]);
-  
-  const nextPage = () => {
-    if (!isAnimating) {
-      setSlideDirection('right');
-      setIsAnimating(true);
-    }
-  };
-  
-  const prevPage = () => {
-    if (!isAnimating) {
-      setSlideDirection('left');
-      setIsAnimating(true);
-    }
-  };
-
-  // Get 3 beaches to display based on currentIndex
-  const visibleBeaches = [];
-  for (let i = 0; i < itemsPerPage; i++) {
-    const index = (currentIndex + i) % beaches.length;
-    visibleBeaches.push(beaches[index]);
-  }
+  const { containerRef, visible: visibleBeaches, nextPage, prevPage } = useGallery(beaches);
 
   return (
-    <section className="py-12 bg-white w-full">
+    <section className="travel-block TopBeaches py-12 bg-white w-full">
       <div className="w-full px-4 md:px-8 lg:px-12">
         <div className="flex justify-between items-center mb-6">
           <div className="text-left">
@@ -158,13 +75,12 @@ function TopBeaches() {
         </div>
 
         <div className="overflow-hidden relative">
-          <div ref={containerRef} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div ref={containerRef} className="photo-rail grid grid-cols-1 sm:grid-cols-3 gap-4">
           {visibleBeaches.map((beach) => (
             <BeachCard
               key={beach.id}
               image={beach.image}
               title={beach.title}
-              onClick={() => console.log(`Clicked on ${beach.title}`)}
             />
           ))}
           </div>

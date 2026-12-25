@@ -1,6 +1,6 @@
 function FeatureCard({ icon, title, description }) {
   return (
-    <div className="flex flex-col items-center text-center p-4">
+    <div className="feature-tile flex flex-col items-center text-center p-4">
       <div className="bg-gray-100 rounded-full p-4 mb-4">
         {icon}
       </div>

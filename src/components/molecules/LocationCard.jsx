@@ -1,44 +1,26 @@
 import { Link } from 'react-router-dom';
+import { FaHeart, FaRegHeart } from 'react-icons/fa';
+import { destinations } from '../../destinations';
+import { useSaved } from '../../useSaved';
 
-function LocationCard({ image, title, onClick }) {
-  // Fungsi untuk menangani klik pada kartu lokasi
-  const handleCardClick = () => {
-    // Simpan informasi lokasi yang dipilih ke localStorage
-    const selectedDestination = {
-      title: title,
-      image: image
-    };
-    localStorage.setItem('selectedDestination', JSON.stringify(selectedDestination));
-    
-    // Panggil fungsi onClick jika disediakan
-    if (onClick) {
-      onClick();
-    }
-  };
-  
+export default function LocationCard({ image, title, subtitle }) {
+  const place = destinations.find(item => item.title === title);
+  const [saved, toggle] = useSaved();
+  const marked = saved.includes(title);
   return (
-    <div className="aspect-square rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow relative">
-      <div className="h-4/5 overflow-hidden">
-        <img 
-          src={image} 
-          alt={title} 
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black bg-opacity-20 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
-          <Link 
-            to="/detail-stories" 
-            onClick={handleCardClick} 
-            className="px-4 py-2 bg-[#CC1720] text-white rounded-md hover:bg-red-700 transition-colors font-medium text-sm"
-          >
-            Lihat
-          </Link>
+    <article className="place">
+      <Link to="/detail-stories" onClick={() => localStorage.setItem('selectedDestination',
+        JSON.stringify(place || { title, image, subtitle }))}>
+        <img src={image} alt="" loading="lazy" />
+        <div>
+          <small>{subtitle || place?.subtitle || 'Blitar, East Java'}</small>
+          <h3>{title}</h3>
+          <span>Lihat ↗</span>
         </div>
-      </div>
-      <div className="p-2 text-center h-1/5 flex items-center justify-center">
-        <h3 className="text-sm font-medium text-gray-800">{title}</h3>
-      </div>
-    </div>
+      </Link>
+      <button type="button" aria-label={'Save ' + title} aria-pressed={marked} onClick={() => toggle(title)}>
+        {marked ? <FaHeart /> : <FaRegHeart />}
+      </button>
+    </article>
   );
 }
-
-export default LocationCard;

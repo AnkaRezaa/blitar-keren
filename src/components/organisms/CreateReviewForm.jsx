@@ -59,7 +59,7 @@ function CreateReviewForm() {
 
   return (
     <div className="w-full">
-      <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-6 mb-8">
+      <div className="editor-panel bg-white rounded-lg shadow-sm border border-gray-100 p-6 mb-8">
         <div className="flex flex-row">
           <div className="w-1/3 pr-4">
             <div className="w-full max-w-xs h-48 border border-gray-300 rounded-lg flex items-center justify-center overflow-hidden bg-gray-100 mb-4">

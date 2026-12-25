@@ -1,42 +1,179 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+#root {text-align:center}
+.travel {
+  --red:#c51420;
+  --ink:#192f2b;
+  --sand:#faf7ef;
+  --gutter:clamp(20px,5.5vw,110px);
+  color:var(--ink);
+  background:var(--sand);
+}
+.travel :focus-visible {outline:3px solid #f59e0b;outline-offset:3px}
+.travel :is(h1,h2,h3) {text-wrap:balance}
+.route-progress {position:fixed;inset:0 0 auto;z-index:65;height:3px;background:#ff4343;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.travel-nav>div:first-child {padding-inline:var(--gutter);max-width:1800px}
+.travel-nav img {object-fit:contain}
+.travel-nav>div:first-child>div:first-child>div>a {font-size:15px;font-weight:700}
+.travel-nav.bg-transparent {background:linear-gradient(#0717139c,transparent)}
+.travel-nav a[href="/login"] {border:1px solid #eee}
+.travel .journey {text-align:left;padding-inline:var(--gutter)}
+.travel .journey-name {width:fit-content}
+.travel .journey-controls button:not(.journey-pause) {display:flex;gap:10px;align-items:center;font-weight:700}
+.travel .journey-controls small {margin:0}
+.journey-controls img {width:clamp(48px,5vw,84px);height:48px;border-radius:10px;object-fit:cover;opacity:.73}
+.journey-controls button[aria-pressed=true] img {outline:2px solid white;opacity:1}
+.travel .travel-block {padding-block:clamp(50px,6vw,110px)}
+.travel-block>div:first-child {max-width:1740px;padding-inline:var(--gutter);margin:auto}
+.travel .travel-block h2,.travel .atlas h2,.travel .review-list h2 {
+  font-size:clamp(30px,3.8vw,68px);font-weight:800;letter-spacing:-.05em;line-height:1.05;margin-bottom:12px
+}
+.travel-block h2+p,.travel .atlas h2+p {font-size:clamp(15px,1.2vw,19px);line-height:1.6}
+.travel .festivals {padding-block:36px 16px;background:var(--sand)}
+.festivals h3.tracking-wider {font-size:11px;letter-spacing:.24em}
+.festivals .sponsor-row {gap:clamp(12px,5vw,86px);padding-bottom:32px;margin-bottom:18px;border-bottom:1px solid #192f2b22}
+.festivals .sponsor-row>div {height:62px;width:clamp(64px,10vw,142px)}
+.festival {border-radius:22px;position:relative;isolation:isolate;background:#142721}
+.festival img {height:clamp(245px,30vw,490px)}
+.festival h3 {position:absolute;inset:auto 0 0;text-align:left;color:white;font-size:clamp(21px,2vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.1;padding:90px 22px 24px;background:linear-gradient(transparent,#081512d4)}
+.festivals a {padding:13px 24px;background:white}
+.festivals a:hover {background:var(--red);color:white}
+.travel section:has(.feature-tile) {background:var(--sand);padding:0 var(--gutter) 64px}
+.travel section:has(.feature-tile)>div {padding:0;max-width:1520px;margin:auto}
+.travel .feature-tile {align-items:start;text-align:left;border-top:1px solid #192f2b44;padding:24px 0}
+.feature-tile>div {background:#ffe1db}
+.feature-tile h3 {letter-spacing:-.035em;font-size:clamp(18px,1.6vw,26px);font-weight:800}
+.feature-tile p {max-width:270px;font-size:15px}
+.travel .atlas {padding:clamp(44px,6vw,102px) var(--gutter)}
+.atlas h2 {text-align:left}
+.atlas h2+div {margin-top:32px}
+.atlas h2+div>div {border-radius:20px;overflow:hidden;isolation:isolate;background:white}
+.travel-block .flex.justify-between.items-center {gap:18px;flex-wrap:wrap}
+.travel-block .flex.justify-between.items-center>div:first-child {flex:1;min-width:min(260px,100%)}
+.travel-block button[aria-label$="page"] {width:43px;height:43px}
+.place,.shore {display:block;position:relative;overflow:hidden;border-radius:20px;background:#142721;text-align:left;color:white;isolation:isolate}
+.place>a {display:block;aspect-ratio:1/1.1}
+.shore {aspect-ratio:1.18}
+.place img,.shore img,.field-note img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.place>a>div,.shore>span {position:absolute;inset:auto 0 0;padding:110px 7% 7%;background:linear-gradient(transparent,#061812e8)}
+.place h3,.shore>span,.journal-card h3 {font-size:clamp(22px,2vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.place small,.shore small {font-size:11px;text-transform:uppercase;letter-spacing:.13em}
+.place h3 {margin:6px 0 14px}
+.place a span {font-weight:700;font-size:14px;border-bottom:1px solid}
+.place button,.shore small {position:absolute;top:16px;right:16px;background:white;border-radius:30px;color:var(--ink);padding:10px}
+.place button {width:44px;height:44px;display:grid;place-items:center}
+.place button[aria-pressed=true] {color:var(--red)}
+.travel .TopBeaches {background:#122f2c;color:white}
+.travel .TopBeaches p {color:#d0dfda}
+.TopBeaches button:first-child {color:#172e29}
+.travel .journal-card,.travel .review-entry {border-radius:22px;box-shadow:0 8px 30px #192f2b0d;text-align:left;border:1px solid #192f2b19}
+.journal-card>div.h-48 {height:clamp(210px,21vw,380px)}
+.journal-card>div.p-4 {padding:24px}
+.journal-card h3 {margin-bottom:14px}
+.journal-card p,.review-entry p {font-size:16px;line-height:1.65}
+.journal-card button {font-size:15px;font-weight:700}
+.travel .TopSelections {background:var(--sand)}
+.travel footer {background:linear-gradient(#a50612ef,#b90915ef),url('/batik.svg') center/450px;padding:52px 0}
+.travel footer img {width:130px;height:auto}
+.footer-links {display:flex;align-items:center;justify-content:center;gap:18px 34px;flex-wrap:wrap;margin:24px 0 36px}
+.footer-links :is(a,button):hover {text-decoration:underline}
+
+/* Destination search and travel journal */
+.travel .landscape {overflow:hidden;min-height:65svh;height:auto;display:grid;place-items:center;padding:140px 0 64px;background:#142721}
+.landscape>div.relative {width:100%}
+.travel .landscape h1,#stories h1,.review-heading h1,.review-editor h1,.place-info h1 {
+  font-size:clamp(36px,5vw,88px);line-height:1.04;letter-spacing:-.05em;font-weight:800
+}
+.landscape h1 span {color:#ff6964;font-weight:900}
+.finder-box {border-radius:22px;text-align:left;padding:20px}
+.finder-box button {padding:12px 32px;border-radius:14px;font-weight:700}
+.finder-box input {padding:11px 14px;border-radius:14px}
+#catalogue {scroll-margin-top:70px;background:var(--sand)}
+.save-filter {display:flex;gap:8px;justify-content:center;margin:26px 0}
+.save-filter button {border-radius:40px;padding:10px 22px;border:1px solid #192f2b55;font-weight:700}
+.save-filter button[aria-pressed=true] {background:var(--ink);color:white}
+.travel .place-cover h1 {font-size:clamp(35px,7vw,120px);overflow-wrap:anywhere;margin:0 0 24px}
+.travel .place-cover .mt-32 {margin-top:0}
+.place-cover p {max-width:760px;font-size:clamp(16px,1.45vw,22px);line-height:1.55}
+.travel .place-info {background:var(--sand)}
+.place-info h1 {overflow-wrap:anywhere}
+.travel #stories {padding:135px var(--gutter) 68px;background:#122f2c;color:white}
+#stories h1 {text-align:left;margin-bottom:40px}
+.story-panels {display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.field-note {position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:clamp(390px,35vw,640px);text-align:left;border-radius:22px}
+.field-note>div {width:100%;padding:120px 24px 28px;background:linear-gradient(transparent,#041813eb 40%)}
+.field-note h3 {font-size:clamp(23px,2vw,35px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.field-note button {padding:15px 0 4px;border-bottom:1px solid}
+.field-note p {margin-top:18px;line-height:1.65}
+.field-note:has(p)>div {background:linear-gradient(transparent,#061812fa 15%)}
+.travel .review-heading,.travel .review-editor>div,.travel .review-list,.travel .ticket-shell {background:var(--sand)}
+.review-heading h1,.review-editor h1 {color:var(--ink)}
+.travel .review-heading {padding-bottom:8px}
+.travel .review-list h2 {font-size:clamp(26px,2.9vw,52px)}
+.travel .review-entry h3 {font-size:24px;font-weight:800;letter-spacing:-.025em}
+.review-entry img {max-height:460px}
+.travel :is(.login-panel,.editor-panel,.ticket-shell>div) {border-radius:24px;box-shadow:0 22px 56px #112f291a}
+.travel :is(.login-panel,.editor-panel,.ticket-shell>div) h2 {font-weight:800;letter-spacing:-.04em}
+.travel :is(.login-panel,.editor-panel,.ticket-shell) :is(input:not([type=checkbox],[type=radio]),textarea,select) {border-radius:12px;min-height:44px}
+.ticket-shell {padding-inline:4vw}
+.ticket-shell>div {border-top:6px solid var(--red)}
+@media(min-width:900px) {
+  .festivals .grid {align-items:center}
+  .festivals .festival:nth-child(2) img {height:clamp(320px,35vw,560px)}
+  .journey-text {max-width:85vw}
+}
+@media(max-width:900px) {
+  .story-panels {grid-template-columns:1fr}
+  .field-note {min-height:340px}
+  .travel .journey-controls button:not(.journey-pause) {flex-wrap:wrap;gap:4px}
+  .journey-controls img {width:100%;height:54px;margin-bottom:6px}
+  .travel .journey-controls .journey-pause {bottom:166px}
+  .travel .journey-controls {margin-top:76px}
+  .travel .journey-controls small {display:none}
+  .travel .journey h1 {font-size:17vw}
+  .travel .journey-name {white-space:nowrap}
+  .travel .journey-copy {font-size:16px}
+  .travel .journey {padding-top:105px;padding-bottom:12px}
+}
+@media(max-width:767px) {
+  .travel .finder-box button {width:100%}
+  .travel .finder {padding:112px 0 42px}
+  .travel .finder h1 {font-size:clamp(29px,6.6vw,46px)}
+  .travel .finder-box {margin-top:14px;padding:14px}
+  .travel .review-editor .editor-panel>.flex-row {flex-direction:column;gap:16px}
+  .editor-panel>.flex-row>div {width:100%;padding:0}
+  .travel .ticket-shell>div>div.p-8 {padding:18px}
+  .travel .review-editor h1,.travel .review-heading h1 {font-size:32px}
+  .travel .atlas {padding-inline:16px}
+  .travel .place-cover>div.relative {padding-block:20px 70px}
+  .travel .place-cover .animate-bounce {bottom:8px}
+  .travel .journey-controls .journey-pause {bottom:154px}
+  .travel .journey-controls img {height:42px}
+  .travel .journey-controls button:not(.journey-pause) {display:block}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .travel :is(.festival,.shore,.place,.field-note,.journal-card) img {transition:scale .75s cubic-bezier(.2,.65,.25,1)}
+  .travel :is(.festival,.shore,.place,.field-note,.journal-card):hover img {scale:1.06}
+  .travel .journey-controls img {transition:opacity .35s}
+  .travel .journey-controls button:hover img {opacity:1}
+}
+@media(prefers-reduced-motion:reduce) {
+  .travel .animate-bounce {animation:none}
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.travel .journey-stamp {
+  position:absolute; right:7vw; top:34%; width:clamp(110px,11vw,180px);
+  aspect-ratio:1; display:grid; place-items:center; border-radius:50%;
+  border:1px solid #fff9; background:#14272144; color:white; backdrop-filter:blur(4px)
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.journey-stamp svg {position:absolute;inset:0;width:100%;height:100%;fill:white;font-size:11.5px;letter-spacing:2px}
+.journey-stamp span {font-size:42px}
+.journey-stamp:hover {background:var(--red)}
+.atlas {scroll-margin-top:74px}
+.travel .journey .journey-controls .journey-pause {bottom:clamp(158px,14vw,200px)}
+@media(max-width:1023px){
+  .travel .journey-stamp {display:none}
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+@media(max-width:639px) {
+  .travel .travel-block .photo-rail {display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+  .photo-rail>* {flex:0 0 86%;scroll-snap-align:start}
+  .travel .travel-block button[aria-label$="page"] {width:38px;height:38px}
 }

@@ -7,7 +7,7 @@ function CreateReviewTemplate() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow">
+      <main className="review-editor flex-grow">
         <div className="w-full bg-gray-50 pt-32 pb-20">
           <div className="container mx-auto px-4 md:px-8 max-w-6xl">
             <div className="text-center mb-8">
