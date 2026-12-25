@@ -1,3 +1,4 @@
+import Postcards from '../organisms/Postcards';
 import Navbar from '../organisms/Navbar';
 import Hero from '../organisms/Hero';
 import Sponsors from '../organisms/Sponsors';
@@ -19,6 +20,7 @@ function LandingPageTemplate() {
       <Navbar />
       <Hero />
       <Sponsors />
+      <Postcards />
       <Features />
       <div id="atlas" className="atlas w-full px-8 py-12 my-8 relative z-0 bg-[#CC1720] overflow-hidden" style={{ backgroundImage: `url(${batikUrl})`, backgroundSize: '500px', backgroundRepeat: 'repeat' }}>
         <div className="container mx-auto">

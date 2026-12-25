@@ -21,6 +21,20 @@ export default function Hero() {
   const root = useRef(null);
   const movie = useRef(null);
   const [index, select] = useState(0);
+  const [previous, setPrevious] = useState(-1);
+  const origin = useRef('50% 52%');
+
+  function switchScene(event, next) {
+    if (next === index) return;
+    const rect = root.current.getBoundingClientRect();
+    const button = event.currentTarget.getBoundingClientRect();
+    const x = event.detail ? event.clientX : button.left + button.width / 2;
+    const y = event.detail ? event.clientY : button.top + button.height / 2;
+    origin.current = ((x - rect.left) / rect.width * 100) + '% ' +
+      ((y - rect.top) / rect.height * 100) + '%';
+    setPrevious(index);
+    select(next);
+  }
   const [paused, setPaused] = useState(true);
   const scene = scenes[index];
 
@@ -46,27 +60,48 @@ export default function Hero() {
     else video.play().catch(() => setPaused(true));
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('.journey-picture', { scale: 1.12, opacity: .35, duration: 1.1 })
-        .from('.journey-name', { yPercent: 108, duration: .85 }, 0)
-        .from('.journey-copy', { y: 16, opacity: 0, duration: .5 }, .18);
+      const layers = root.current.querySelectorAll('.journey-picture > *');
+      const point = origin.current;
+      const intro = previous < 0;
+      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      timeline.fromTo(layers[index], {
+        clipPath: 'circle(' + (intro ? '8%' : '0%') + ' at ' + point + ')',
+      }, {
+        clipPath: 'circle(148% at ' + point + ')', duration: 1.25, ease: 'power3.inOut',
+        clearProps: 'clipPath',
+      }, 0);
+      timeline.from('.journey-letter', {
+        yPercent: 120, rotation: 12, duration: .85, stagger: .052,
+        transformOrigin: '0 100%', ease: 'power4.out',
+      }, .24);
+      timeline.from('.journey-copy', { y: 26, opacity: 0, duration: .65 }, .52);
+      if (intro) timeline.from('.journey-kicker, .journey-text a', { opacity: 0, y: 20, stagger: .12 }, .35);
     }, root);
     return () => media.revert();
-  }, [index]);
+  }, [index, previous]);
 
   return (
     <section id="beranda" className="journey" ref={root}>
       <div className="journey-view" aria-hidden="true">
         <div className="journey-picture">
-          <video ref={movie} muted playsInline loop poster={coast} src={film}
+          <video className={index === 0 ? "in-view" : previous === 0 ? "behind" : ""} ref={movie} muted playsInline loop poster={coast} src={film}
             onPlay={() => setPaused(false)} onPause={() => setPaused(true)} />
-          {index !== 0 && <img src={scene.photo} alt="" />}
+          {scenes.slice(1).map(({ photo }, i) => (
+            <img key={photo} src={photo} alt=""
+              className={index === i + 1 ? 'in-view' : previous === i + 1 ? 'behind' : ''} />
+          ))}
         </div>
       </div>
       <div className="journey-text">
         <div className="journey-kicker">East Java &nbsp; / &nbsp; Indonesia</div>
         <div aria-live="polite">
-          <h1><span className="journey-name">{scene.title}<b>.</b></span></h1>
+          <h1 aria-label={scene.title}>
+            <span className="journey-name" aria-hidden="true" key={scene.title}>
+              {Array.from(scene.title).map((char, i) => (
+                <span className="journey-letter" key={i}>{char === ' ' ? '\u00a0' : char}</span>
+              ))}<b className="journey-letter">.</b>
+            </span>
+          </h1>
           <p className="journey-copy">{scene.copy}</p>
         </div>
         <Link to="/destination">Explore destinations &nbsp; ↗</Link>
@@ -80,7 +115,7 @@ export default function Hero() {
       </a>
       <div className="journey-controls" role="group" aria-label="Choose a view of Blitar">
         {scenes.map(({ label }, i) => (
-          <button key={label} aria-pressed={index === i} onClick={() => select(i)}>
+          <button key={label} aria-pressed={index === i} onClick={event => switchScene(event, i)}>
             <img src={scenes[i].photo} alt="" /><small>0{i + 1}</small>{label}
           </button>
         ))}

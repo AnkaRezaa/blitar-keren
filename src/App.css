@@ -177,3 +177,20 @@
   .photo-rail>* {flex:0 0 86%;scroll-snap-align:start}
   .travel .travel-block button[aria-label$="page"] {width:38px;height:38px}
 }
+
+.batik-curtain {position:fixed;inset:0;display:flex;z-index:100;pointer-events:none}
+.batik-wipe {flex:1;transform:scaleY(0);transform-origin:top;background:linear-gradient(#bb1120db,#a90714e6),url('/batik.svg') center/360px,#b71722}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .travel :is(.photo-rail,#catalogue .grid>div,.story-panels,.review-list .space-y-8) {perspective:1100px}
+  .travel :is(.place,.shore,.field-note,.review-entry) {position:relative}
+  .travel :is(.place,.shore,.field-note,.review-entry)::after {
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%),#fff5 0%,transparent 48%);
+    transition:opacity .25s;
+  }
+  .travel :is(.place,.shore,.field-note,.review-entry):hover::after {opacity:.76}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .place button[aria-pressed=true] svg {animation:save-place .5s ease-out}
+  @keyframes save-place {0%{transform:scale(.5)}45%{transform:scale(1.6) rotate(-16deg)}100%{transform:scale(1)}}
+}

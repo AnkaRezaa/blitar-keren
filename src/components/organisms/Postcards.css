@@ -1,0 +1,38 @@
+.postcards {
+  position:relative;overflow:clip;
+  background:linear-gradient(110deg,#102f2df5,#143935ed),url('/batik.svg') center/510px;
+  color:#fff8e9;text-align:left;
+}
+.postcard-stage {display:grid;grid-template-columns:2fr 3fr;gap:5vw;align-items:center;padding:90px 8vw}
+.postcards small {font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.postcards h2 {font-size:clamp(44px,5.6vw,110px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:20px 0 38px}
+.postcards em {font-family:Georgia,serif;font-weight:400;color:#ff987c}
+.postcard-route {position:relative;display:grid;gap:20px;padding-left:54px}
+.postcard-route svg {position:absolute;left:0;top:0;height:190px;width:48px;fill:#ff987c}
+.postcard-route path {fill:none;stroke:#ffffff55;stroke-width:2}
+.postcard-route .route-ink {stroke:#ff987c;stroke-dasharray:1}
+.route-stop {display:grid;align-content:center;gap:2px;height:50px;width:fit-content;font-size:clamp(17px,1.45vw,28px);font-weight:700}
+.route-stop small {color:#ffbba4}
+.route-stop:is(:hover,:focus-visible) {text-decoration:underline;opacity:1!important}
+.postcard-stack {display:grid;gap:22px;min-width:0}
+.postcard {margin:0;padding:clamp(10px,1.2vw,24px);background:#fff9eb;color:#18332c;box-shadow:0 18px 50px #061e1d55}
+.postcard img {width:100%;height:clamp(200px,32vw,53vh);object-fit:cover}
+.postcard figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;font:italic clamp(18px,2.1vw,36px)/1.2 Georgia,serif;padding:1em .25em .45em}
+.postcard figcaption small {font:700 11px/1 monospace;color:#a91616;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:620px) {
+  .postcards {height:245vh}
+  .postcard-stage {height:100vh;padding-block:86px 36px}
+  .postcard-stack {display:grid;max-width:88vh}
+  .postcard {grid-area:1/1}
+  .postcard:first-child {transform:rotate(-4deg)}
+  .route-stop:not(:first-of-type) {opacity:.58}
+  .route-stop:first-of-type {transform:translateX(12px)}
+  .postcards h2 {font-size:min(5.6vw,10vh)}
+  .postcard img {height:min(31vw,51vh)}
+}
+@media(max-width:899px){
+  .postcard-stage {grid-template-columns:1fr;gap:44px;padding:58px 7vw}
+  .postcard-index h2 br {display:none}
+  .postcard img {height:auto;aspect-ratio:1.5}
+  .postcard:nth-child(2) {transform:rotate(2deg)}
+}

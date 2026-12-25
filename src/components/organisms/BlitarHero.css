@@ -1,4 +1,4 @@
-﻿.journey {
+.journey {
   position:relative; isolation:isolate; overflow:hidden;
   min-height:100vh; min-height:100svh; background:#142721; color:white;
   display:flex; flex-direction:column; justify-content:flex-end;
@@ -36,3 +36,11 @@
   .journey h1 {font-size:18vw}
 }
 
+
+.journey-picture > * {visibility:hidden}
+.journey-picture .in-view {visibility:visible;z-index:2}
+.journey-picture .behind {visibility:visible;z-index:1}
+.journey-letter {display:inline-block;font:inherit;letter-spacing:inherit}
+.journey-name {white-space:nowrap}
+.travel .journey h1 {font-size:min(15vw,23vh)}
+@media(max-width:760px) { .travel .journey h1 {font-size:16.5vw} }
